@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="Upgrade-Plan für die Lightning-Spear-Amazon LaanceSpear in Path of Exile 2, Stand 16.12.2026.">
+<title>LaanceSpear: Upgrade-Plan</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M19 2 6 18h8l-3 12 15-18h-9z' fill='%23e9b824'/></svg>">
+<style>
+:root{
+  --bg:#13262c; --panel:#1a3239; --line:#2f4c55; --ink:#e8f0ef; --soft:#a9bfc2;
+  --bolt:#f2c94c; --bar:#f2c94c; --mute:#54737c;
+  --dex:#63c07a; --str:#ea7a6c; --on:#10211f;
+  --warn:#f0a07c;
+  --num:Bahnschrift,"DIN Condensed","Roboto Condensed","Avenir Next Condensed","Arial Narrow",sans-serif;
+}
+@media (prefers-color-scheme:light){:root{
+  --bg:#eaf0ef; --panel:#fbfdfc; --line:#c3d1d0; --ink:#15282e; --soft:#4a6066;
+  --bolt:#7d5a00; --bar:#d9a514; --mute:#8aa0a4;
+  --dex:#2c7a42; --str:#b23a2d; --on:#fff; --warn:#a1431d;
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.55 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;padding-bottom:5.5rem}
+main,header{max-width:46rem;margin:0 auto;padding:0 1.25rem}
+header{padding-top:clamp(2rem,6vw,4rem)}
+h1,h2{font-family:var(--num);font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.5rem,9vw,4.25rem);letter-spacing:-.01em}
+h2{font-size:clamp(1.6rem,5vw,2.1rem)}
+p{margin:.75rem 0;max-width:40rem;text-wrap:pretty}
+.lead{font-size:1.1875rem;margin-top:1rem}
+.soft{color:var(--soft)}
+a{color:var(--bolt)}
+:focus-visible{outline:3px solid var(--bolt);outline-offset:3px;border-radius:4px}
+
+.ladder{margin:2rem 0 0;padding:0;list-style:none;display:grid;gap:.5rem}
+.ladder li{display:grid;grid-template-columns:8.5rem 1fr;align-items:center;gap:.75rem}
+.ladder .name{font-size:.9375rem}
+.track{position:relative;height:1.75rem;display:flex;align-items:center}
+.track i{height:100%;background:var(--bar);width:calc(var(--to)*1% - var(--from,0)*1%);margin-left:calc(var(--from,0)*1%);border-radius:2px}
+.track b{font:600 1.125rem/1 var(--num);margin-left:.5rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ladder .goal i{background:var(--mute)}
+.ladder .goal b{position:absolute;left:0;right:calc(100% - var(--from)*1%);margin:0 .5rem 0 0;text-align:right}
+
+.stage{margin-top:3.5rem;padding-top:1.5rem;border-top:2px solid var(--line)}
+.sum{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;margin:.5rem 0 0;color:var(--soft)}
+.sum strong{color:var(--ink);font-weight:600}
+
+.sockets{margin:1.25rem 0 0}
+.sockets figcaption{font-size:.9375rem;color:var(--soft);margin-bottom:.5rem}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
+.gem{border:2px solid var(--c);border-radius:999px;padding:.25rem .8rem;font-size:.9375rem;line-height:1.35}
+.gem.new{background:var(--c);color:var(--on);font-weight:600}
+.d{--c:var(--dex)} .s{--c:var(--str)}
+
+.todo{list-style:none;margin:1.25rem 0 0;padding:0}
+.todo li{border-bottom:1px solid var(--line)}
+.todo label{display:grid;grid-template-columns:1.5rem 1fr auto;gap:0 .9rem;padding:.9rem 0;cursor:pointer}
+.todo input{appearance:none;width:1.5rem;height:1.5rem;margin:.05rem 0 0;border:2px solid var(--soft);border-radius:5px;display:grid;place-content:center;cursor:pointer}
+.todo input::after{content:"";width:.45rem;height:.8rem;border:solid var(--on);border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg);opacity:0}
+.todo input:checked{background:var(--bar);border-color:var(--bar)}
+@media (prefers-color-scheme:light){.todo input::after{border-color:#15282e}}
+.todo input:checked::after{opacity:1}
+.todo strong{font-weight:600}
+.todo span.t{display:block}
+.todo small{display:block;font-size:.9375rem;line-height:1.5;color:var(--soft);margin-top:.15rem}
+.gain{font:600 1.1875rem/1.3 var(--num);color:var(--bolt);white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.todo li:has(:checked) .t{color:var(--soft)}
+
+.note{background:var(--panel);border-radius:8px;padding:1rem 1.15rem;margin:1.25rem 0 0}
+.note p{margin:.35rem 0}
+.note p:first-child{margin-top:0}.note p:last-child{margin-bottom:0}
+.note.warn strong:first-child{color:var(--warn)}
+
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin:1.25rem 0 0}
+dl div{background:var(--panel);border-radius:8px;padding:.85rem 1rem}
+dt{font-size:.9375rem;color:var(--soft)}
+dd{margin:0;font:700 2rem/1.15 var(--num)}
+dd small{display:block;font:400 .875rem/1.4 "Segoe UI",system-ui,sans-serif;color:var(--soft);margin-top:.2rem}
+
+footer{max-width:46rem;margin:3.5rem auto 0;padding:1.25rem 1.25rem 0;font-size:.9375rem;color:var(--soft)}
+footer::before{content:"";display:block;border-top:2px solid var(--line);margin-bottom:1.25rem}
+
+.meter{position:fixed;inset:auto 0 0;background:var(--panel);border-top:2px solid var(--line);padding:.6rem 1.25rem calc(.6rem + env(safe-area-inset-bottom))}
+.meter div{max-width:43.5rem;margin:0 auto;display:flex;align-items:baseline;justify-content:space-between;gap:.25rem 1rem;flex-wrap:wrap}
+.meter output{font:700 1.5rem/1.2 var(--num);color:var(--bolt);font-variant-numeric:tabular-nums}
+.meter span{font-size:.9375rem;color:var(--soft)}
+.no-js .meter{display:none}
+
+@media (max-width:30rem){
+  .ladder li{grid-template-columns:1fr;gap:.1rem}
+  .ladder{gap:.75rem}
+  .todo label{grid-template-columns:1.5rem 1fr}
+  .gain{grid-column:2;text-align:left;margin-top:.25rem}
+  dl{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.meter{display:none}body{padding:0}}
+</style>
+</head>
+<body class="no-js">
+<script>document.body.classList.remove('no-js')</script>
+
+<header>
+  <h1>LaanceSpear: Upgrade-Plan</h1>
+  <p class="lead">Dein Lightning Spear steht auf poe.ninja bei 52k. Drei starke Amazons mit demselben Skill kommen auf 447k bis 533k. Dein Passivbaum ist fast derselbe, du musst also nicht umskillen. Es fehlt an Sceptre, Supports, Gürtel, Jewels und dem Anoint.</p>
+  <ol class="ladder" aria-label="Lightning Spear nach jeder Stufe, Werte wie auf poe.ninja">
+    <li><span class="name">Heute</span><span class="track" style="--to:9.8"><i></i><b>52k</b></span></li>
+    <li><span class="name">Nach Stufe 1</span><span class="track" style="--to:16.4"><i></i><b>87k</b></span></li>
+    <li><span class="name">Nach Stufe 2</span><span class="track" style="--to:19.9"><i></i><b>106k</b></span></li>
+    <li><span class="name">Nach Stufe 3</span><span class="track" style="--to:32.4"><i></i><b>173k</b></span></li>
+    <li><span class="name">Nach Stufe 4</span><span class="track" style="--to:47.6"><i></i><b>254k</b></span></li>
+    <li class="goal"><span class="name">Die drei anderen</span><span class="track" style="--from:83.8;--to:100"><i></i><b>447k bis 533k</b></span></li>
+  </ol>
+  <p class="soft">Hak unten ab, was erledigt ist. Die Leiste am unteren Rand rechnet mit, und dein Stand bleibt in diesem Browser gespeichert.</p>
+</header>
+
+<main>
+<section class="stage" aria-labelledby="s1">
+  <h2 id="s1">Stufe 1: Gems, Anoint, Runen</h2>
+  <p class="sum"><span>Kosten: <strong>unter 1 div</strong></span><span>Danach: <strong>ca. 87k</strong></span></p>
+  <figure class="sockets"><figcaption>Supports in Lightning Spear, neue sind gefüllt</figcaption>
+    <ul class="row"><li class="gem s">Elemental Armament II</li><li class="gem d">Fork</li><li class="gem d">Lightning Attunement</li><li class="gem d new">Deliberation</li><li class="gem d new">Heavy Projectiles II</li></ul></figure>
+  <ul class="todo">
+    <li><label><input type="checkbox" data-id="gem" data-f="1.101"><span class="t"><strong>Lightning Spear auf Level 19</strong><small>Uncut Skill Gem Level 19, ca. 22 ex. Du hast Level 17 drin und bist mit Level 84 schon hoch genug.</small></span><span class="gain">+10 %</span></label></li>
+    <li><label><input type="checkbox" data-id="delib" data-f="1.2"><span class="t"><strong>Innervate raus, Deliberation rein</strong><small>In Lightning Spear. Innervate kommt dafür in Storm Lance, siehe unten.</small></span><span class="gain">+20 %</span></label></li>
+    <li><label><input type="checkbox" data-id="heavy" data-f="1.15"><span class="t"><strong>Volt raus, Heavy Projectiles II rein</strong><small>In Lightning Spear. Volt lädt nur beim Laufen und ist nach jedem Wurf wieder leer.</small></span><span class="gain">+15 %</span></label></li>
+    <li><label><input type="checkbox" data-id="innerv"><span class="t"><strong>Storm Lance: Innervate statt Elemental Penetration</strong><small>Der Buff gilt für alle deine Angriffe, also auch für Lightning Spear.</small></span><span class="gain"></span></label></li>
+    <li><label><input type="checkbox" data-id="fuse"><span class="t"><strong>Explosive Spear: Level 19 und Short Fuse I statt II</strong><small>Allein der Tausch von Short Fuse bringt +43 %. Ohne Frenzy Charge explodiert der Speer dann nach 1,5 statt 0,5 Sekunden.</small></span><span class="gain">+43 %<br>Explosive</span></label></li>
+    <li><label><input type="checkbox" data-id="anoint" data-f="1.071"><span class="t"><strong>Amulett mit Killer Instinct anointen</strong><small>Diluted Liquid Greed, Liquid Paranoia, Diluted Liquid Greed, in dieser Reihenfolge. Ca. 24 ex. Wirkt erst bei vollem Leben, ab Stufe 2 immer.</small></span><span class="gain">+7 %</span></label></li>
+    <li><label><input type="checkbox" data-id="conflux" data-f="1.026"><span class="t"><strong>Elemental Conflux auf 20 % Qualität</strong><small>Mit Gemcutter's Prisms, je ca. 3 bis 4 ex.</small></span><span class="gain">+3 %</span></label></li>
+    <li><label><input type="checkbox" data-id="boots"><span class="t"><strong>Stiefel: Greater Desert Rune statt Greater Body Rune</strong><small>18 % Fire Res für ca. 1 ex. Damit ist Fire Res voll.</small></span><span class="gain"></span></label></li>
+  </ul>
+</section>
+
+<section class="stage" aria-labelledby="s2">
+  <h2 id="s2">Stufe 2: Coward's Legacy und neuer Ring</h2>
+  <p class="sum"><span>Kosten: <strong>ca. 50 ex und der Ring</strong></span><span>Danach: <strong>ca. 106k</strong></span></p>
+  <p>Mit dem Gürtel zählst du immer als Low Life. Dadurch wirken Execute III und Killer Instinct dauerhaft. Dein alter Gürtel gibt aber 35 % Fire und 33 % Lightning Res, deshalb zuerst Ring und Rune besorgen.</p>
+  <figure class="sockets"><figcaption>Supports in Lightning Spear</figcaption>
+    <ul class="row"><li class="gem s">Elemental Armament II</li><li class="gem d">Fork</li><li class="gem d">Deliberation</li><li class="gem d">Heavy Projectiles II</li><li class="gem s new">Execute III</li></ul></figure>
+  <ul class="todo">
+    <li><label><input type="checkbox" data-id="ring1" data-f="1.108"><span class="t"><strong>Neuer Sapphire Ring statt Agony Hold</strong><small>Gesucht: Lightning- und Fire-Schaden für Attacks, zusammen etwa 60 % Cold Res, dazu möglichst Fire oder Lightning Res. Der alte gibt physischen Schaden, das bringt dir weniger.</small></span><span class="gain">+11 %</span></label></li>
+    <li><label><input type="checkbox" data-id="helm"><span class="t"><strong>Helm: Greater Desert Rune statt Greater Body Rune</strong><small>Noch einmal 18 % Fire Res. Ohne den alten Gürtel fehlen danach je etwa 8 % Fire und Lightning, die am besten der Ring bringt.</small></span><span class="gain"></span></label></li>
+    <li><label><input type="checkbox" data-id="coward"><span class="t"><strong>Coward's Legacy anziehen, Lightning Attunement gegen Execute III tauschen</strong><small>Der Gürtel kostet ca. 30 ex, ein Uncut Support Gem Level 5 ca. 5 ex. Der Tausch macht auch den Weg für Sacred Flame frei, weil Lightning Attunement den Feuerschaden halbiert.</small></span><span class="gain">+10 %</span></label></li>
+    <li><label><input type="checkbox" data-id="ward"><span class="t"><strong>Rüstung: Craiceann's Rune of Warding statt einer Greater Iron Rune</strong><small>Ca. 13 ex. Halbiert den Fluch vom Gürtel.</small></span><span class="gain"></span></label></li>
+  </ul>
+  <div class="note warn"><p><strong>Nachteil:</strong> Der Gürtel verflucht dich mit Despair. Das kostet grob 40 % Chaos Res, mit der Rune etwa die Hälfte davon.</p></div>
+</section>
+
+<section class="stage" aria-labelledby="s3">
+  <h2 id="s3">Stufe 3: Sacred Flame und Heart of the Well</h2>
+  <p class="sum"><span>Kosten: <strong>ca. 7 div</strong></span><span>Danach: <strong>ca. 173k</strong></span></p>
+  <p>Das Sceptre ist der größte einzelne Sprung, und alle drei anderen tragen es. Du verlierst damit 93 Spirit, 34 Int und 26 Str. Bereite das vor, bevor du tauschst.</p>
+  <ul class="todo">
+    <li><label><input type="checkbox" data-id="attr"><span class="t"><strong>Int auf 126 bringen</strong><small>Handschuhe: Greater Resolve Rune (12 Int) statt der Str-Rune. Dann 4 Attributpunkte von Dex auf Int legen, oder 6, wenn dein neuer Ring keine Attribute hat. Wird es zu eng, reicht Elemental Conflux auf Level 15 mit 113 Int, das kostet unter 1 % Schaden.</small></span><span class="gain"></span></label></li>
+    <li><label><input type="checkbox" data-id="spirit"><span class="t"><strong>Spirit frei machen</strong><small>Raus müssen Projected Mirage, Precision I, Clarity II und Cannibalism I. Es bleiben Herald of Thunder, Elemental Conflux, Wind Dancer, Precision II und Clarity I, zusammen 150 Spirit.</small></span><span class="gain"></span></label></li>
+    <li><label><input type="checkbox" data-id="sacred"><span class="t"><strong>Sacred Flame statt Dusk Spell</strong><small>Ca. 5 div. Achte auf „Gain 50 % of Damage as Extra Fire“ oder mehr, der Roll geht von 40 bis 60.</small></span><span class="gain">+50 bis<br>60 %</span></label></li>
+    <li><label><input type="checkbox" data-id="heart" data-f="1.081"><span class="t"><strong>Heart of the Well statt Gale Wound</strong><small>Ab 1,85 div. Wichtig ist „Damage as Extra Lightning“. Mit zusätzlichem Extra Fire ist er besser, aber teurer.</small></span><span class="gain">+8 %</span></label></li>
+  </ul>
+</section>
+
+<section class="stage" aria-labelledby="s4">
+  <h2 id="s4">Stufe 4: Feinschliff</h2>
+  <p class="sum"><span>Kosten: <strong>vom Markt abhängig</strong></span><span>Danach: <strong>ca. 254k</strong></span></p>
+  <ul class="todo">
+    <li><label><input type="checkbox" data-id="prism" data-f="1.068"><span class="t"><strong>Prism of Belief mit +2 Lightning Spear statt Fulgent Shard</strong><small>Den genauen Preis für diese Version musst du im Trade nachsehen.</small></span><span class="gain">+7 %</span></label></li>
+    <li><label><input type="checkbox" data-id="elixir" data-f="1.098"><span class="t"><strong>Die nächsten 2 Passivpunkte: Crystal Elixir</strong><small>Über den kleinen Knoten Elemental Attack Damage davor. Wirkt, wenn du in den letzten 8 Sekunden eine Flask benutzt hast.</small></span><span class="gain">+10 %</span></label></li>
+    <li><label><input type="checkbox" data-id="dire" data-f="1.107"><span class="t"><strong>Direstrike II in Purity of Fire</strong><small>Braucht 40 zusätzlichen Spirit, zum Beispiel vom Amulett.</small></span><span class="gain">+11 %</span></label></li>
+    <li><label><input type="checkbox" data-id="ring2" data-f="1.13"><span class="t"><strong>Zweiter Ring mit Elementarschaden statt Vortex Grasp</strong><small>Der schwierigste Tausch: Der alte gibt 39 Int, 24 Str und 35 % Fire Res. Das muss der neue Ring oder anderes Gear ersetzen.</small></span><span class="gain">+13 %</span></label></li>
+    <li><label><input type="checkbox" data-id="speed"><span class="t"><strong>Stiefel mit 30 bis 35 % Movement Speed</strong><small>Deine haben gar keinen, die anderen drei schon. Die Resis der alten Stiefel dabei mitnehmen.</small></span><span class="gain"></span></label></li>
+    <li><label><input type="checkbox" data-id="socket"><span class="t"><strong>5 weitere Passivpunkte: dritter Jewel Socket</strong><small>Über Enduring Deflection. Gibt auf dem Weg Evasion und Deflection, alle drei anderen haben ihn.</small></span><span class="gain"></span></label></li>
+  </ul>
+</section>
+
+<section class="stage" aria-labelledby="s5">
+  <h2 id="s5">Zum Schluss: ein neuer Speer</h2>
+  <p>Deine Ascendancy macht aus der Accuracy auf der Waffe zusätzlichen Schaden. Dein Speer hat dort keine. Such einen mit <strong>600 oder mehr Accuracy</strong>, Crit Chance, Lightning-Schaden und Attack Speed. Ein sehr guter bringt fast +50 %, ein mittelmäßiger kaum etwas. Dein jetziger reicht also noch eine Weile.</p>
+  <p>Ab Level 90 geht Lightning Spear auf Level 20. Dafür brauchst du 157 Dex.</p>
+</section>
+
+<section class="stage" aria-labelledby="s6">
+  <h2 id="s6">Nie darunter fallen</h2>
+  <p>Nach jedem Tausch kurz prüfen, sonst gehen Speer oder Gems aus.</p>
+  <dl>
+    <div><dt>Strength</dt><dd>50<small>für den Akoyan Spear</small></dd></div>
+    <div><dt>Dexterity</dt><dd>147<small>für Gems auf Level 19</small></dd></div>
+    <div><dt>Intelligence</dt><dd>126<small>für Conflux auf Level 17</small></dd></div>
+  </dl>
+  <div class="note"><p><strong>Nicht kaufen: Rigwald's Ferocity.</strong> Die anderen nutzen es, es kostet aber 22,7 div und bringt dir gegenüber Heavy Projectiles II nur etwa 8 %.</p></div>
+  <div class="note"><p><strong>Deine Frenzy-Passives behalten.</strong> Sie geben bis zu 45 % Extra-Schaden, wenn ein Wurf eine Frenzy Charge verbraucht. poe.ninja zählt das nicht mit.</p></div>
+</section>
+</main>
+
+<footer>
+  <p>Stand: 16.12.2026. Alle Prozente gelten für Lightning Spear und sind nach der Formel von poe.ninja gerechnet, nicht im Spiel getestet. Volt, Innervate und die Frenzy-Passives fehlen dort, im Spiel machst du also schon jetzt mehr als 52k. Bei den Resis sind 15 % aus Quests angenommen, bitte im Spiel prüfen. Preise von poe.ninja ändern sich schnell.</p>
+  <p>Fan-Seite, nicht von Grinding Gear Games.</p>
+</footer>
+
+<aside class="meter" aria-label="Fortschritt"><div><output id="dmg" aria-live="polite">ca. 52k</output><span id="cnt"></span></div></aside>
+
+<script>
+(function(){
+  var KEY='laancespear-plan',boxes=[].slice.call(document.querySelectorAll('.todo input')),done={};
+  try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+  function on(id){return boxes.some(function(b){return b.dataset.id===id&&b.checked})}
+  function update(){
+    var d=52.286,n=0;
+    boxes.forEach(function(b){if(b.checked){n++;d*=+(b.dataset.f||1)}});
+    // Sacred Flame wirkt erst voll, wenn Lightning Attunement raus ist (Schritt "coward")
+    if(on('coward')&&on('sacred'))d*=1.656;else if(on("sacred"))d*=1.206;else if(on('coward'))d*=1.098;
+    document.getElementById('dmg').textContent='ca. '+Math.round(d)+'k';
+    document.getElementById('cnt').textContent=n+' von '+boxes.length+' erledigt, Schaden geschätzt';
+  }
+  boxes.forEach(function(b){
+    b.checked=!!done[b.dataset.id];
+    b.addEventListener('change',function(){done[b.dataset.id]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}update()});
+  });
+  update();
+})();
+</script>
+</body>
+</html>
